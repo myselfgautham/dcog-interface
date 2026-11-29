@@ -1,6 +1,8 @@
-// TODO: Add form submit handlers
+'use client';
 
 import { cn } from 'cn';
+import React from 'react';
+import { useRouter } from 'next/navigation';
 
 import {
   Field,
@@ -11,16 +13,71 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
-// TODO: Add a better passkey icon
 import { UserRoundKeyIcon } from 'lucide-react';
+
+import { login } from '@/lib/api/auth';
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<'form'>) {
+  // initialize a next router for navigation
+  const router = useRouter();
+
+  // form submit event handler function
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); // Stop page reload
+
+    // resolve the form data from target
+    const formData = new FormData(event.currentTarget);
+
+    // get the email and password from form data
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
+    try {
+      // initiate a dynamic sonner/toaster with a promise
+      toast.promise<string>(
+        // provide the async login function as the promise
+        login({ email, password }),
+        // configure the content strings for various states
+        {
+          // while the data is still loading
+          loading: 'Fetching login endpoint...',
+          // after the data has been fetched, display it.
+          success: (data) => {
+            // add a small delay so the user can read the sonner
+            setTimeout(() => {
+              // route the user to the dashboard after login
+              router.replace('/dashboard');
+            }, 750); // 750 ms = 0.75 s
+            return data;
+          },
+          // in case of fetch or server errors
+          error: (error) => {
+            // HTTP error 401 - Unauthorized from server
+            if (error.message === 'API error: 401') {
+              return 'Invalid login credentials.';
+            }
+            // internal server errors like 500(s)
+            return 'Something went wrong!';
+          },
+        }
+      );
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : 'Login failed');
+    }
+  };
+
   return (
-    <form className={cn('flex flex-col gap-6', className)} {...props}>
+    <form
+      className={cn('flex flex-col gap-6', className)}
+      onSubmit={handleSubmit}
+      {...props}
+      autoComplete="on"
+    >
       <FieldGroup>
         {/* Large welcome text shown in bold */}
         <div className="flex flex-col items-start gap-1 text-center">
@@ -30,8 +87,9 @@ export function LoginForm({
         <Field>
           <FieldLabel htmlFor="email">Email Address</FieldLabel>
           <Input
-            id="email"
+            name="email"
             type="email"
+            autoComplete="username"
             placeholder="someone@example.com"
             required
           />
@@ -49,8 +107,9 @@ export function LoginForm({
             </a>
           </div>
           <Input
-            id="password"
+            name="password"
             type="password"
+            autoComplete="current-password"
             placeholder="••••••••••••"
             required
           />
