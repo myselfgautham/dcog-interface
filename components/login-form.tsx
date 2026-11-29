@@ -52,7 +52,7 @@ export function LoginForm({
             setTimeout(() => {
               // route the user to the dashboard after login
               router.replace('/dashboard');
-            }, 1000); // 1000 ms = 1 s
+            }, 750); // 750 ms = 0.75 s
             return data;
           },
           // in case of fetch or server errors
