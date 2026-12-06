@@ -87,6 +87,7 @@ export function LoginForm({
         <Field>
           <FieldLabel htmlFor="email">Email Address</FieldLabel>
           <Input
+            id="email"
             name="email"
             type="email"
             autoComplete="username"
@@ -107,6 +108,7 @@ export function LoginForm({
             </a>
           </div>
           <Input
+            id="password"
             name="password"
             type="password"
             autoComplete="current-password"
