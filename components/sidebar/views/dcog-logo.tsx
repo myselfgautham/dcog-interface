@@ -12,9 +12,7 @@ export default function DcogSidebarLogo() {
       </div>
       {/* D.Cog. text with optional additional text */}
       <div className="grid flex-1 text-start text-base leading-tight">
-        <span className="font-heading truncate font-medium tracking-wide">
-          D.Cog.
-        </span>
+        <span className="truncate font-medium">D.Cog.</span>
         {/* Additional texts below this point */}
       </div>
     </SidebarMenuButton>

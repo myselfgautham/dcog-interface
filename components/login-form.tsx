@@ -45,14 +45,11 @@ export function LoginForm({
         // configure the content strings for various states
         {
           // while the data is still loading
-          loading: 'Fetching login endpoint...',
+          loading: 'Fetching the login endpoint...',
           // after the data has been fetched, display it.
           success: (data) => {
-            // add a small delay so the user can read the sonner
-            setTimeout(() => {
-              // route the user to the dashboard after login
-              router.replace('/dashboard');
-            }, 750); // 750 ms = 0.75 s
+            // route the user to the dashboard after login
+            router.replace('/dashboard');
             return data;
           },
           // in case of fetch or server errors
