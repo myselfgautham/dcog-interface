@@ -14,7 +14,7 @@ export async function apiFetch<T>(
   // fetch the required API and store the response
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
-    method: 'POST',
+    method: options.method ?? 'POST',
     // preserve credentials sent by the server
     credentials: 'include',
     headers: {
